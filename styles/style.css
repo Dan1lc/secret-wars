@@ -15,6 +15,7 @@
 }
 
 body {
+    position: relative;
     margin: 0;
     background:
         radial-gradient(ellipse at 86% -15%, #3d2630 0, transparent 38%),
@@ -26,8 +27,8 @@ body {
 }
 
 .cover-drift {
-    position: fixed;
-    z-index: -1;
+    position: absolute;
+    z-index: 0;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
@@ -51,7 +52,7 @@ body {
     width: 100%;
     align-items: center;
     justify-content: space-around;
-    gap: clamp(14px, 2vw, 28px);
+    gap: clamp(6px, 1vw, 14px);
     animation: cover-drift 58s ease-in-out infinite alternate;
     will-change: transform;
 }
@@ -65,7 +66,7 @@ body {
 .cover {
     display: block;
     flex: none;
-    width: clamp(104px, 13vw, 168px);
+    width: clamp(128px, 15vw, 210px);
     aspect-ratio: 2 / 3;
     object-fit: cover;
     border: 1px solid #ffffff24;
@@ -1273,11 +1274,11 @@ footer {
     }
 
     .cover-track {
-        gap: 12px;
+        gap: 6px;
     }
 
     .cover {
-        width: clamp(100px, 28vw, 124px);
+        width: clamp(120px, 33vw, 148px);
         opacity: 0.14;
         filter: saturate(0.86) contrast(1.02);
     }
