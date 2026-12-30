@@ -1221,12 +1221,15 @@ footer {
 
     .hero-reset {
         position: static;
+        width: fit-content;
         align-self: flex-end;
         margin-left: auto;
     }
 
     .hero-reset .action {
-        width: auto;
+        display: inline-flex;
+        width: fit-content;
+        flex: none;
         min-height: 40px;
     }
 
