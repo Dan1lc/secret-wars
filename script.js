@@ -841,10 +841,27 @@ function setupControls() {
     });
 }
 
+function setupBackToTop() {
+    const button = document.getElementById("backToTop");
+    const updateVisibility = () => {
+        button.hidden = window.scrollY < 480;
+    };
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    button.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        });
+    });
+    updateVisibility();
+}
+
 renderSeries();
 renderSteps();
 setupTabs();
 setupControls();
+setupBackToTop();
 updatePage();
 if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
