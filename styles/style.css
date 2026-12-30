@@ -1230,7 +1230,7 @@ footer {
 
     .hero-reset .action {
         display: inline-flex;
-        width: max-content;
+        width: 100%;
         max-width: 100%;
         flex: none;
         min-height: 40px;
