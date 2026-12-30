@@ -860,12 +860,37 @@ function setupBackToTop() {
     updateVisibility();
 }
 
+function setupCoverRows() {
+    const background = document.querySelector(".cover-drift");
+    if (!background) return;
+
+    const templates = [...background.children].map((lane) => lane.cloneNode(true));
+    const rowStep = 760;
+    const updateRows = () => {
+        const pageHeight = Math.ceil(document.querySelector(".wrap").getBoundingClientRect().bottom + window.scrollY);
+        background.style.height = `${pageHeight}px`;
+        background.replaceChildren();
+
+        for (let top = 100, index = 0; top < pageHeight; top += rowStep, index += 1) {
+            const lane = templates[index % templates.length].cloneNode(true);
+            lane.classList.toggle("cover-lane--upper", index % 2 === 0);
+            lane.classList.toggle("cover-lane--lower", index % 2 === 1);
+            lane.style.top = `${top}px`;
+            background.append(lane);
+        }
+    };
+
+    updateRows();
+    window.addEventListener("resize", updateRows, { passive: true });
+}
+
 renderSeries();
 renderSteps();
 setupTabs();
 setupControls();
 setupBackToTop();
 updatePage();
+setupCoverRows();
 if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
 }
