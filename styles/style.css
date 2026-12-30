@@ -417,15 +417,15 @@ button {
 }
 
 .action.danger {
-    border-color: #ffffff20;
-    background: #242c3b;
-    color: var(--muted);
+    border-color: #ed4d584d;
+    background: #ed4d5812;
+    color: #ff9ca3;
 }
 
 .action.danger:hover {
-    border-color: #ffffff32;
-    background: #2a3446;
-    color: var(--ink);
+    border-color: #ed4d58a6;
+    background: #ed4d5828;
+    color: #ffc2c6;
 }
 
 .source-link {
