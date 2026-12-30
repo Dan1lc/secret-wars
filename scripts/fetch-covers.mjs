@@ -2,15 +2,15 @@ import { readFile, writeFile } from "node:fs/promises";
 import vm from "node:vm";
 
 // Usage (PowerShell):
-//   node .\fetch-covers.mjs
+//   node .\scripts\fetch-covers.mjs
 // Output shape: { "Series title": { "issue number": "cover URL" } }
 const envFile = await readFile(new URL("./.env", import.meta.url), "utf8").catch(() => "");
 const fileKey = envFile.match(/^COMICVINE_API_KEY=(.*)$/m)?.[1]?.trim().replace(/^['"]|['"]$/g, "");
 const API_KEY = process.env.COMICVINE_API_KEY || fileKey;
 const API_BASE = "https://comicvine.gamespot.com/api";
 const USER_AGENT = "secret-wars-cover-fetcher/1.0";
-const OUTPUT_FILE = new URL("./covers.json", import.meta.url);
-const OUTPUT_BROWSER_FILE = new URL("./covers-data.js", import.meta.url);
+const OUTPUT_FILE = new URL("../data/covers.json", import.meta.url);
+const OUTPUT_BROWSER_FILE = new URL("../data/covers-data.js", import.meta.url);
 let lastRequestAt = 0;
 
 if (!API_KEY) {
