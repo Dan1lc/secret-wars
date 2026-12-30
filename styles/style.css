@@ -1233,7 +1233,9 @@ footer {
         width: 100%;
         max-width: 100%;
         flex: none;
+        justify-content: center;
         min-height: 40px;
+        text-align: center;
     }
 
     .toolbar {
