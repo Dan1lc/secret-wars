@@ -843,8 +843,11 @@ function setupControls() {
 
 function setupBackToTop() {
     const button = document.getElementById("backToTop");
+    const toolbar = button.closest(".toolbar");
     const updateVisibility = () => {
-        button.hidden = window.scrollY < 480;
+        const isVisible = window.scrollY >= 480;
+        button.hidden = !isVisible;
+        toolbar.classList.toggle("has-back-to-top", isVisible);
     };
 
     window.addEventListener("scroll", updateVisibility, { passive: true });

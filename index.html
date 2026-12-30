@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10131b">
     <title>Secret Wars (2015) — маршрут чтения</title>
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+    <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
     <div class="cover-drift" aria-hidden="true">
@@ -84,6 +85,10 @@
         <nav class="toolbar" aria-label="Разделы и фильтры">
             <button class="tab active" data-view="order">Порядок чтения</button>
             <button class="tab" data-view="series">Прогресс по сериям</button>
+            <button class="back-to-top" id="backToTop" type="button" aria-label="Вернуться наверх" title="Наверх" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5m0 0L5.5 9.5M10 5l4.5 4.5" /></svg>
+                <span>Наверх</span>
+            </button>
         </nav>
 
         <section class="view" id="series">
@@ -122,12 +127,8 @@
             устройство понадобится открыть страницу там и отметить пункты заново.
         </footer>
     </main>
-    <button class="back-to-top" id="backToTop" type="button" aria-label="Вернуться наверх" hidden>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5m0 0L5.5 9.5M10 5l4.5 4.5" /></svg>
-        <span>Наверх</span>
-    </button>
     <script src="covers-data.js?v=3" defer></script>
-    <script src="script.js?v=16" defer></script>
+    <script src="script.js?v=17" defer></script>
 </body>
 </html>
 
