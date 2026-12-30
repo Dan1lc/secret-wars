@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131b">
+    <title>Secret Wars (2015) — маршрут чтения</title>
+    <link rel="stylesheet" href="style.css?v=29">
+</head>
+<body>
+    <div class="cover-drift" aria-hidden="true">
+        <div class="cover-lane">
+            <div class="cover-track">
+                <img class="cover" src="https://cdn.marvel.com/u/prod/marvel/i/mg/c/70/5cb736a3cdd49/clean.jpg" alt="">
+                <img class="cover" src="https://cdn.marvel.com/u/prod/marvel/i/mg/5/70/4e53b194c0a01/clean.jpg" alt="">
+                <img class="cover" src="https://img.sanctuary.fr/objet/origin/116465.jpg" alt="">
+                <img class="cover" src="https://i.ebayimg.com/00/s/MTYwMFgxMjI2/z/WwoAAOSwLNtkMH4i/%24_57.JPG?set_id=880000500F" alt="">
+            </div>
+        </div>
+    </div>
+    <main class="wrap">
+        <header class="hero">
+            <div class="hero-main">
+            <div class="eyebrow">Marvel · маршрут чтения</div>
+            <h1>Secret Wars (2015)</h1>
+            <p>
+                Порядок чтения по выпускам: отмечай каждый прочитанный комикс, а прогресс
+                по сериям будет обновляться сам. Отметки сохраняются в этом браузере.
+            </p>
+            <div class="stats">
+                <div class="stat">
+                    <strong id="doneCount">0</strong>
+                    <span>выпусков прочитано</span>
+                </div>
+                <div class="stat">
+                    <strong id="allCount">0</strong>
+                    <span>выпусков всего</span>
+                </div>
+            </div>
+            <div class="hero-links">
+                <div class="hero-primary-links">
+                    <a class="action source-link" href="secret-wars-reading-order.pdf" target="_blank" rel="noopener">
+                        Открыть исходный PDF ↗
+                    </a>
+                    <a class="action accent-action accent-action-violet" href="https://com-x.life/" target="_blank" rel="noopener noreferrer">
+                        Читать на Com-X Life ↗
+                    </a>
+                </div>
+                <div class="hero-reset">
+                    <button class="action danger" id="reset" type="button">Сбросить прогресс</button>
+                </div>
+            </div>
+            </div>
+            <div class="progress-gauge" id="progressGauge" role="img" aria-label="Общий прогресс: 0%">
+                <svg viewBox="0 0 180 180" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="progressGradient" x1="22" y1="150" x2="158" y2="150" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#ed4d58"></stop>
+                            <stop offset="1" stop-color="#e9bd74"></stop>
+                        </linearGradient>
+                    </defs>
+                    <circle class="gauge-track" cx="90" cy="90" r="68" pathLength="100" transform="rotate(-54 90 90)"></circle>
+                    <circle class="gauge-value" id="progressArc" cx="90" cy="90" r="68" pathLength="100" transform="rotate(-54 90 90)"></circle>
+                </svg>
+                <div class="progress-gauge-copy">
+                    <span id="ringPercent">0%</span>
+                    <small id="progressCopy">Начни с любого раздела</small>
+                </div>
+            </div>
+        </header>
+
+        <nav class="toolbar" aria-label="Разделы и фильтры">
+            <button class="tab active" data-view="order">Порядок чтения</button>
+            <button class="tab" data-view="series">Прогресс по сериям</button>
+        </nav>
+
+        <section class="view" id="series">
+            <div class="section-head">
+                <div>
+                    <h2>Прогресс по сериям</h2>
+                    <p>Полосы заполняются по отметкам отдельных выпусков в порядке чтения.</p>
+                </div>
+            </div>
+            <div class="cards" id="seriesCards"></div>
+        </section>
+
+        <section class="view active" id="order">
+            <div class="section-head">
+                <div>
+                    <h2>Порядок чтения</h2>
+                    <p>Отмечай выпуски по одному. Сводный прогресс каждой серии доступен во второй вкладке.</p>
+                </div>
+            </div>
+            <section class="current-comic" aria-labelledby="currentComicHeading" aria-live="polite">
+                <img class="current-comic-cover" id="currentCover" alt="" hidden>
+                <div class="current-comic-copy">
+                    <span class="current-comic-label" id="currentComicHeading">СЛЕДУЮЩИЙ ВЫПУСК</span>
+                    <h2 id="currentIssue">Secret Warriors #1</h2>
+                    <div class="current-comic-actions">
+                        <button class="action accent-action accent-action-green" id="markCurrentRead" type="button">Отметить прочитанным</button>
+                    </div>
+                    <span class="current-comic-complete" id="currentComicComplete" hidden>Этот выпуск уже отмечен</span>
+                </div>
+            </section>
+            <div class="reading-list" id="steps"></div>
+        </section>
+
+        <footer>
+            Состояние хранится в localStorage этого браузера. Для переноса прогресса на другое
+            устройство понадобится открыть страницу там и отметить пункты заново.
+        </footer>
+    </main>
+    <script src="covers-data.js?v=3" defer></script>
+    <script src="script.js?v=15" defer></script>
+</body>
+</html>
+
